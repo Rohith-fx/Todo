@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+}
+
+.todo{
+    width: 90%;
+    margin: auto;
+    margin-top: 70px;
+    text-align: center;
+    box-shadow: 0 0 30px rgb(155, 149, 149);
+    padding: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    border-radius: 15px;
+}
+
+.pojo{
+    padding: 10px;
+    border: none;
+    border: solid 1px rgb(116, 112, 112);
+    border-radius: 10px;
+    margin: 15px;
+    width: 250px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+#addBtn{
+    padding: 10px;
+    padding: 10px;
+    border: none;
+    border: solid 1px rgb(58, 53, 53);
+    border-radius: 10px;
+    margin: 15px;
+    width: 95%;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: larger;
+    background-color: rgb(33, 33, 240);
+    cursor: pointer;
+}
+
+table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+th, td {
+      border: 1px solid #000;
+      padding: 8px;
+      text-align: center;
+    }
+</style>
+<body>
+    <section class="todo">
+        <div class="main">
+            <h1 align="center">Todo List</h1>
+            <br>
+            <br>
+            <div class="inp">
+                <input type="text" placeholder="Task Name" id="taskName" class="pojo">
+                <input type="date" id="startDate" class="pojo">
+                <input type="date" id="dueDate" class="pojo">
+                <select id="priority" class="pojo">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select> <br>
+            </div>
+            <button id="addBtn">Add</button>
+
+    <table id="taskTable">
+        <thead>
+          <tr>
+            <th>Task Name</th>
+            <th>Start Date</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+        </div>
+    </section>
+
+    <script>
+    const addBtn = document.getElementById("addBtn");
+    const taskTable = document.getElementById("taskTable").querySelector("tbody");
+
+    addBtn.addEventListener("click", () => {
+      const taskName = document.getElementById("taskName").value;
+      const startDate = document.getElementById("startDate").value;
+      const dueDate = document.getElementById("dueDate").value;
+      const priority = document.getElementById("priority").value;
+
+      if (!taskName || !startDate || !dueDate) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      // Create row
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${taskName}</td>
+        <td>${startDate}</td>
+        <td>${dueDate}</td>
+        <td>${priority}</td>
+        <td>
+          <select class="status">
+            <option>Pending</option>
+            <option>On process</option>
+            <option>Completed</option>
+          </select>
+        </td>
+        <td>
+          <button class="editBtn">Edit</button>
+          <button class="deleteBtn">Delete</button>
+        </td>
+      `;
+
+      taskTable.appendChild(row);
+
+      // Clear inputs
+      document.getElementById("taskName").value = "";
+      document.getElementById("startDate").value = "";
+      document.getElementById("dueDate").value = "";
+      document.getElementById("priority").value = "High";
+
+      // Event listeners for edit & delete
+      row.querySelector(".deleteBtn").addEventListener("click", () => {
+        row.remove();
+      });
+
+      row.querySelector(".editBtn").addEventListener("click", () => {
+        document.getElementById("taskName").value = row.children[0].innerText;
+        document.getElementById("startDate").value = row.children[1].innerText;
+        document.getElementById("dueDate").value = row.children[2].innerText;
+        document.getElementById("priority").value = row.children[3].innerText;
+
+        row.remove(); // remove row while editing
+      });
+    });
+  </script>
+</body>
+</html>
